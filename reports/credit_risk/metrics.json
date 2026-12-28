@@ -1,0 +1,188 @@
+{
+  "dataset": "synthetic lending records; not real financial data",
+  "seed": 42,
+  "split": {
+    "train": 4800,
+    "validation": 1600,
+    "test": 1600
+  },
+  "default_rate": 0.292625,
+  "features": [
+    "annual_income",
+    "loan_amount",
+    "debt_to_income",
+    "credit_history_years",
+    "delinquencies",
+    "utilization",
+    "installment_to_income"
+  ],
+  "excluded_leakage_fields": [
+    "post_default_recovery"
+  ],
+  "validation": {
+    "prior_baseline": {
+      "threshold": 0.5,
+      "accuracy": 0.7075,
+      "balanced_accuracy": 0.5,
+      "roc_auc": 0.5,
+      "average_precision": 0.2925,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier": 0.20694379340277777,
+      "ks": 0.0,
+      "gini": 0.0,
+      "confusion_matrix": [
+        [
+          1132,
+          0
+        ],
+        [
+          468,
+          0
+        ]
+      ]
+    },
+    "woe_logistic": {
+      "threshold": 0.5,
+      "accuracy": 0.735625,
+      "balanced_accuracy": 0.5919445199480535,
+      "roc_auc": 0.7236643411555072,
+      "average_precision": 0.5252562223677644,
+      "precision": 0.6216216216216216,
+      "recall": 0.24572649572649571,
+      "f1": 0.35222052067381315,
+      "brier": 0.1790739114502577,
+      "ks": 0.33892815076560656,
+      "gini": 0.4473286823110143,
+      "confusion_matrix": [
+        [
+          1062,
+          70
+        ],
+        [
+          353,
+          115
+        ]
+      ]
+    },
+    "gradient_boosting": {
+      "threshold": 0.5,
+      "accuracy": 0.745625,
+      "balanced_accuracy": 0.6221988161034098,
+      "roc_auc": 0.7258728217208783,
+      "average_precision": 0.5331226149923363,
+      "precision": 0.6255144032921811,
+      "recall": 0.3247863247863248,
+      "f1": 0.42756680731364277,
+      "brier": 0.1778419998121757,
+      "ks": 0.3372444202832896,
+      "gini": 0.4517456434417566,
+      "confusion_matrix": [
+        [
+          1041,
+          91
+        ],
+        [
+          316,
+          152
+        ]
+      ]
+    }
+  },
+  "selected_model": "gradient_boosting",
+  "held_out_test": {
+    "threshold": 0.5,
+    "accuracy": 0.744375,
+    "balanced_accuracy": 0.6194353840113558,
+    "roc_auc": 0.7169369695871464,
+    "average_precision": 0.5356684555782834,
+    "precision": 0.6234309623430963,
+    "recall": 0.31837606837606836,
+    "f1": 0.4214992927864215,
+    "brier": 0.1792009882053123,
+    "ks": 0.35141644770620034,
+    "gini": 0.43387393917429273,
+    "confusion_matrix": [
+      [
+        1042,
+        90
+      ],
+      [
+        319,
+        149
+      ]
+    ]
+  },
+  "training_information_value": {
+    "annual_income": 0.03999949673002638,
+    "loan_amount": 0.05125495229500444,
+    "debt_to_income": 0.2559190299454794,
+    "credit_history_years": 0.07567149887806891,
+    "delinquencies": 0.09176744330713928,
+    "utilization": 0.134057594393476,
+    "installment_to_income": 0.08663226176693932
+  },
+  "test_risk_deciles": [
+    {
+      "decile": 1,
+      "count": 160,
+      "observed_default_rate": 0.1,
+      "mean_score": 0.07349750397217979
+    },
+    {
+      "decile": 2,
+      "count": 160,
+      "observed_default_rate": 0.15,
+      "mean_score": 0.1159778524901504
+    },
+    {
+      "decile": 3,
+      "count": 160,
+      "observed_default_rate": 0.15625,
+      "mean_score": 0.1501606860615059
+    },
+    {
+      "decile": 4,
+      "count": 160,
+      "observed_default_rate": 0.225,
+      "mean_score": 0.18689315325386568
+    },
+    {
+      "decile": 5,
+      "count": 160,
+      "observed_default_rate": 0.19375,
+      "mean_score": 0.22505369316461685
+    },
+    {
+      "decile": 6,
+      "count": 160,
+      "observed_default_rate": 0.21875,
+      "mean_score": 0.26949250486164084
+    },
+    {
+      "decile": 7,
+      "count": 160,
+      "observed_default_rate": 0.375,
+      "mean_score": 0.3223242131561714
+    },
+    {
+      "decile": 8,
+      "count": 160,
+      "observed_default_rate": 0.35625,
+      "mean_score": 0.3997491838290205
+    },
+    {
+      "decile": 9,
+      "count": 160,
+      "observed_default_rate": 0.50625,
+      "mean_score": 0.5039803156941494
+    },
+    {
+      "decile": 10,
+      "count": 160,
+      "observed_default_rate": 0.64375,
+      "mean_score": 0.6866831681666709
+    }
+  ]
+}

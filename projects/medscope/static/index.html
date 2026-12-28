@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedScope — ML Research Console</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="brand-icon">+</span><span>medscope<small>RESEARCH CONSOLE</small></span></a>
+  <nav aria-label="Dashboard navigation">
+    <a href="#overview" class="selected"><span>◫</span> Overview</a>
+    <a href="#inference"><span>◎</span> Research inference</a>
+    <a href="#monitoring"><span>▥</span> Model monitoring</a>
+    <a href="#evaluation"><span>⌁</span> Evaluation report</a>
+    <a href="/docs" target="_blank" rel="noopener"><span>↗</span> API documentation</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="dot"></div><span>Local research environment<small>No clinical use</small></span></div>
+</aside>
+<main>
+  <header class="topbar"><div>Machine learning <span>/</span> Reliability</div><div class="status"><span class="dot"></span><span id="connection">Connecting</span></div></header>
+  <section id="overview" class="intro">
+    <div><div class="eyebrow">MODEL RELIABILITY WORKSPACE</div><h1>Research overview</h1><p>Wisconsin diagnostic dataset · Calibrated model · Held-out evaluation</p></div>
+    <div class="experiment"><span class="dot"></span> MODEL V1.0 <small id="modelName">Loading model</small></div>
+  </section>
+  <div class="notice"><span>ⓘ</span><p><strong>Research use only.</strong> This demonstration works with public, precomputed research features. It is not validated for diagnosis or patient care. Do not upload patient information.</p></div>
+  <section class="metrics" aria-label="Held-out model metrics">
+    <article><div>ROC AUC</div><strong id="auc">—</strong><small>Discrimination · held-out</small></article>
+    <article><div>Accuracy</div><strong id="accuracy">—</strong><small>Threshold 0.50 · held-out</small></article>
+    <article><div>Recall</div><strong id="recall">—</strong><small>Positive research label</small></article>
+    <article><div>Brier score</div><strong id="brier">—</strong><small>Probability error · lower better</small></article>
+  </section>
+  <section class="panel" id="inference">
+    <div class="panel-heading"><div><h2>Research inference</h2><p>Load a public example or adjust its 30 numeric features.</p></div><span class="tag">LOCAL INFERENCE</span></div>
+    <div class="infer-grid">
+      <div class="input-side">
+        <label for="preset">Public research example</label>
+        <div class="select-row"><select id="preset"></select><button id="loadPreset" class="secondary">Load</button></div>
+        <details open><summary>Mean features <span>10 variables</span></summary><div class="feature-grid" id="meanFeatures"></div></details>
+        <details><summary>Standard error features <span>10 variables</span></summary><div class="feature-grid" id="errorFeatures"></div></details>
+        <details><summary>Worst features <span>10 variables</span></summary><div class="feature-grid" id="worstFeatures"></div></details>
+        <button id="predict" class="primary full">Run research inference <span>→</span></button>
+        <p id="inferStatus" class="feedback" role="status"></p>
+      </div>
+      <div class="result-side">
+        <div class="result-top"><span class="muted">MODEL OUTPUT</span><span id="reviewFlag" class="tag neutral">Awaiting inference</span></div>
+        <div class="score"><strong id="score">—</strong><span id="label">Positive-label probability</span></div>
+        <div class="score-track"><div id="scoreBar"></div></div>
+        <div class="scale"><span>0%</span><span>50%</span><span>100%</span></div>
+        <p id="reviewDetail" class="result-note">Run an example to inspect the research score, reference-range checks and feature sensitivity.</p>
+        <h3>Feature sensitivity</h3>
+        <p class="muted small">Score change when one feature is replaced by its development-set median. Not a causal explanation.</p>
+        <div id="sensitivity" class="empty">No inference yet.</div>
+      </div>
+    </div>
+  </section>
+  <section class="panel" id="monitoring">
+    <div class="panel-heading"><div><h2>Model monitoring</h2><p>Local telemetry and population stability index (PSI).</p></div><span class="tag">SIMULATION</span></div>
+    <div class="monitor-actions"><button id="referenceBatch" class="secondary">Add reference sample batch</button><button id="shiftBatch" class="secondary">Simulate feature shift</button><button id="reset" class="plain">Clear demo logs</button></div>
+    <p class="feedback" id="monitorStatus" role="status"></p>
+    <div class="monitor-summary">
+      <div><span>Window records</span><strong id="recordCount">0</strong></div>
+      <div><span>Review flags</span><strong id="flagCount">0</strong></div>
+      <div><span>Features with PSI ≥ 0.20</span><strong id="shiftCount">—</strong></div>
+    </div>
+    <div class="monitor-grid">
+      <div><h3>Distribution shift</h3><p class="small muted">PSI uses development-set bins; minimum 25 observations. Threshold is illustrative.</p><div id="drift" class="empty">Add demo observations to begin monitoring.</div></div>
+      <div><h3>Recent inference events</h3><div class="table-wrap"><table><thead><tr><th>Source</th><th>Score</th><th>Review</th></tr></thead><tbody id="history"><tr><td colspan="3">No recorded events</td></tr></tbody></table></div></div>
+    </div>
+  </section>
+  <section class="panel" id="evaluation">
+    <div class="panel-heading"><div><h2>Model evaluation</h2><p>Actual held-out results from the reproducible training run.</p></div><span class="tag" id="testCount">—</span></div>
+    <img class="evaluation-image" src="/api/report" alt="Held-out ROC, calibration and confusion matrix plots" loading="lazy">
+    <p class="small muted">One small public diagnostic research dataset; no external or prospective clinical validation. The 0.50 threshold is for demonstration only.</p>
+  </section>
+  <footer>MedScope · Independent portfolio demonstration · Python / scikit-learn / FastAPI / SQLite</footer>
+</main>
+</body>
+</html>

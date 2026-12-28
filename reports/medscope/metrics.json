@@ -1,0 +1,91 @@
+{
+  "dataset": "Wisconsin Breast Cancer Diagnostic (WDBC), bundled in scikit-learn",
+  "intended_use": "Offline research demonstration, not a medical device or clinical decision system",
+  "seed": 42,
+  "positive_label": "malignant research label",
+  "selected_model": "Calibrated logistic regression",
+  "split": {
+    "train": 341,
+    "validation": 114,
+    "test": 114,
+    "final_development": 455
+  },
+  "validation": {
+    "Calibrated logistic regression": {
+      "threshold": 0.5,
+      "accuracy": 0.9824561403508771,
+      "balanced_accuracy": 0.981329839502129,
+      "roc_auc": 0.996069439895185,
+      "average_precision": 0.9949260042283299,
+      "precision": 0.9767441860465116,
+      "recall": 0.9767441860465116,
+      "f1": 0.9767441860465116,
+      "brier": 0.025272415041189027,
+      "ks": 0.9767441860465116,
+      "gini": 0.9921388797903701,
+      "confusion_matrix": [
+        [
+          70,
+          1
+        ],
+        [
+          1,
+          42
+        ]
+      ]
+    },
+    "Calibrated random forest": {
+      "threshold": 0.5,
+      "accuracy": 0.9736842105263158,
+      "balanced_accuracy": 0.9697019325253848,
+      "roc_auc": 0.9888634130363576,
+      "average_precision": 0.9867484132073864,
+      "precision": 0.9761904761904762,
+      "recall": 0.9534883720930233,
+      "f1": 0.9647058823529412,
+      "brier": 0.031083259349438893,
+      "ks": 0.9394038650507698,
+      "gini": 0.9777268260727152,
+      "confusion_matrix": [
+        [
+          70,
+          1
+        ],
+        [
+          2,
+          41
+        ]
+      ]
+    }
+  },
+  "held_out_test": {
+    "threshold": 0.5,
+    "accuracy": 0.9824561403508771,
+    "balanced_accuracy": 0.9761904761904762,
+    "roc_auc": 0.998015873015873,
+    "average_precision": 0.9970238095238095,
+    "precision": 1.0,
+    "recall": 0.9523809523809523,
+    "f1": 0.975609756097561,
+    "brier": 0.022590991844035273,
+    "ks": 0.9761904761904762,
+    "gini": 0.996031746031746,
+    "confusion_matrix": [
+      [
+        72,
+        0
+      ],
+      [
+        2,
+        40
+      ]
+    ]
+  },
+  "test_positive": 42,
+  "feature_count": 30,
+  "limitations": [
+    "Small single-source dataset; no external clinical validation",
+    "Predicts dataset labels from precomputed features, not raw medical images",
+    "Calibration and drift thresholds are illustrative; no clinical utility established"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "dataset": "seeded synthetic insurance records; fictional currency units",
+  "seed": 42,
+  "split": {
+    "train": 3600,
+    "validation": 1200,
+    "test": 1200
+  },
+  "missing_values": {
+    "age": 0,
+    "bmi": 150,
+    "dependents": 0,
+    "chronic_conditions": 0,
+    "prior_claims": 162,
+    "plan": 0,
+    "region": 143,
+    "annual_premium": 0
+  },
+  "validation": {
+    "median_baseline": {
+      "mae": 1639.0202,
+      "rmse": 2046.1040030877382,
+      "r2": -0.021417828682892104
+    },
+    "ridge": {
+      "mae": 453.5789607333416,
+      "rmse": 574.1072810277917,
+      "r2": 0.9195855430228181
+    },
+    "gradient_boosting": {
+      "mae": 386.91653554254225,
+      "rmse": 499.8241169138728,
+      "r2": 0.939048774967568
+    }
+  },
+  "selected_model": "gradient_boosting",
+  "held_out_test": {
+    "mae": 369.9196436207158,
+    "rmse": 486.9074289203609,
+    "r2": 0.9401546141366623
+  },
+  "age_segment_errors": {
+    "age_18_34": {
+      "n": 400,
+      "mae": 338.50913736586995,
+      "rmse": 440.099470050332,
+      "r2": 0.8587785908751009
+    },
+    "age_35_49": {
+      "n": 343,
+      "mae": 357.63806448021836,
+      "rmse": 461.8931886241104,
+      "r2": 0.8589581244714903
+    },
+    "age_50_plus": {
+      "n": 457,
+      "mae": 406.6303310323765,
+      "rmse": 541.1757841634686,
+      "r2": 0.8683061031588032
+    }
+  }
+}
